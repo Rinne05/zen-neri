@@ -43,3 +43,23 @@
 .browserSidebarContainer.zen-glance-background {
   transform: none !important;
 }
+
+/*
+ * Native Glance inverts its sidebar action buttons (dark circles in light
+ * mode, light circles in dark mode), which clashes with the active color
+ * scheme. Swap Zen's own light/dark pairs for the button and hover
+ * backgrounds so they match the theme; hover interaction and the
+ * [waitconfirmation] close state stay native.
+ */
+.zen-glance-sidebar-container {
+  --zen-glance-button-background-base: light-dark(#e2e2e2, #1c1c1c);
+  --zen-glance-button-hover-background: light-dark(#cccccc, #292929);
+}
+
+/* Keep the accent icon readable on the dark button too; leave [waitconfirmation] white. */
+.zen-glance-sidebar-container toolbarbutton:not([waitconfirmation]) {
+  color: light-dark(
+    var(--zen-primary-color),
+    color-mix(in srgb, var(--zen-primary-color) 50%, white)
+  ) !important;
+}

@@ -10,14 +10,14 @@ Zen 原生。Glance 预览是第一个功能模块，右键菜单图标是第二
 
 | 模块 | 状态 | 摘要 | 文件 |
 | --- | --- | --- | --- |
-| Glance 预览 | **已修改** | 尺寸 90% × 90%、圆角 14px、背后父页面不缩放、打开/关闭弧线重定向到 90% 矩形 | `tweaks/10-glance.css`、`js/neri-glance.uc.js` |
+| Glance 预览 | **已修改** | 尺寸 90% × 90%、圆角 14px、背后父页面不缩放、打开/关闭弧线重定向到 90% 矩形、右侧按钮配色跟随深浅主题 | `tweaks/10-glance.css`、`js/neri-glance.uc.js` |
 | 右键菜单图标 | **已修改** | 浏览器自身右键菜单使用 MingCute 图标；网页内菜单、checkbox/radio 和未知动态项保持原生 | `tweaks/20-context-icons.css`、`js/neri-context-icons.uc.js`、`icons/mingcute/`、`chrome.manifest` |
 | 网页内容 | 未修改 | `userContent.css` 为空 | — |
 | 标签页 / 标签栏 / workspace | 部分修改 | 标签页和 workspace 右键菜单由图标模块处理；布局保持原生 | — |
 | 侧边栏 / 垂直标签 | 部分修改 | 侧边栏右键菜单由图标模块处理；侧边栏和垂直标签布局保持原生 | — |
 | 工具栏 / 地址栏 / 菜单 | 部分修改 | 工具栏、页面和标签页右键菜单由图标模块处理；地址栏和其他菜单保持原生 | — |
 | 面板 / 对话框 / 通知 / 下载 | 部分修改 | 下载项右键菜单由图标模块处理；其他保持原生 | — |
-| 颜色 / 字体 / 图标 / 阴影 | 部分修改 | 仅右键菜单图标使用 MingCute；其他图标、颜色、字体、阴影保持原生 | — |
+| 颜色 / 字体 / 图标 / 阴影 | 部分修改 | 右键菜单图标使用 MingCute；Glance 右侧按钮配色跟随深浅主题；其他图标、颜色、字体、阴影保持原生 | — |
 | 其他动画 | 未修改 | toast、面板、标签页、侧边栏等保持原生 | — |
 | 元数据 | 已注册 | Sine 入口：`userChrome.css`、空的 `userContent.css`、两个 userscript；`chrome.manifest` 提供本地图标 | `theme.json`、`chrome.manifest` |
 
