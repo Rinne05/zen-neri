@@ -3,7 +3,7 @@
   "homepage": "https://github.com/Rinne05/zen-neri",
   "author": "Rinne05",
   "name": "Neri",
-  "description": "A native-first Zen Browser theme with a refined Glance preview and MingCute context-menu icons.",
+  "description": "A native-first Zen Browser theme with a refined Glance preview, MingCute context-menu icons, and settings opened in a tab.",
   "version": "0.2.0",
   "createdAt": "2026-11-14",
   "updatedAt": "2026-11-16",
@@ -22,6 +22,11 @@
     "js/neri-context-icons.uc.js": {
       "name": "Context menu icons",
       "description": "Adds MingCute icons to Zen browser context menus.",
+      "include": ["chrome://browser/content/browser.xhtml"]
+    },
+    "js/neri-settings-tab.uc.js": {
+      "name": "Open settings in tab",
+      "description": "Opens about:preferences in a tab instead of Zen's settings dialog window.",
       "include": ["chrome://browser/content/browser.xhtml"]
     }
   },

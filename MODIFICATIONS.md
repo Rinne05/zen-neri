@@ -1,8 +1,7 @@
 # 修改清单
 
 按功能模块核对 Neri 当前版本的修改范围。每个模块一行；未列出的区域保持
-Zen 原生。Glance 预览是第一个功能模块，右键菜单图标是第二个；后续功能继续按
-模块追加，而不是把规则逐条展开。
+Zen 原生。后续功能继续按模块追加，而不是把规则逐条展开。
 
 “元数据”是辅助项，不属于可见功能。
 
@@ -19,17 +18,20 @@ Zen 原生。Glance 预览是第一个功能模块，右键菜单图标是第二
 | 面板 / 对话框 / 通知 / 下载 | 部分修改 | 下载项右键菜单由图标模块处理；其他保持原生 | — |
 | 颜色 / 字体 / 图标 / 阴影 | 部分修改 | 右键菜单图标使用 MingCute；Glance 右侧按钮配色跟随深浅主题；其他图标、颜色、字体、阴影保持原生 | — |
 | 其他动画 | 未修改 | toast、面板、标签页、侧边栏等保持原生 | — |
-| 元数据 | 已注册 | Sine 入口：`userChrome.css`、空的 `userContent.css`、两个 userscript；`chrome.manifest` 提供本地图标 | `theme.json`、`chrome.manifest` |
+| 元数据 | 已注册 | Sine 入口：`userChrome.css`、空的 `userContent.css`、三个 userscript；`chrome.manifest` 提供本地图标 | `theme.json`、`chrome.manifest` |
+| 设置标签页 | **已修改** | 将默认无参数的设置入口（按钮、菜单、`Ctrl+,`）改为打开 `about:preferences` 标签页，不拦截显式 `ZenSettings.open()` | `js/neri-settings-tab.uc.js` |
 
 ## 核对结论
 
-- 当前版本有两个功能模块：**Glance 预览** 和 **右键菜单图标**。
+- 当前版本有三个功能模块：**Glance 预览**、**右键菜单图标** 和 **设置标签页**。
 - Glance 打开期间唯一触碰 overlay 之外的元素，是父标签的
   `.browserSidebarContainer`（阻止原生 0.97 缩放）；这是 Glance 背景处理的
   一部分，Glance 关闭后即失效。
 - 右键菜单图标只在 `menupopup` 打开时给映射项加 `data-neri-icon` 和原生
   icon class，不修改菜单结构、命令或其他区域；未知项与 checkbox/radio 保持
   原生。
+- 设置标签页只将 `ZenSettings.handleOpenPreferences()` 改为返回 `false`，复用原生
+  `about:preferences` 打开逻辑；不改动设置弹窗本身或 `ZenSettings.open()`。
 - 没有内容 CSS、没有其他功能模块。
 - 这张表描述当前版本，不是永久范围；新增功能时追加一行即可。
 

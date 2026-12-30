@@ -14,8 +14,8 @@
 2. 在自定义 mod 输入框中粘贴 `https://github.com/Rinne05/zen-neri`，点击添加。
 3. 启用 **Neri**，重启 Zen。
 
-> Neri 包含两个 userscript（Glance 弧线、右键菜单图标）。如果 Sine 默认禁止
-> 脚本执行，需要先允许（`sine.allow-unsafe-js = true`）再重启。
+> Neri 包含三个 userscript（Glance 弧线、右键菜单图标、设置标签页）。如果
+> Sine 默认禁止脚本执行，需要先允许（`sine.allow-unsafe-js = true`）再重启。
 
 > 右键菜单图标通过 `chrome.manifest` 提供本地 SVG；手动 `userChrome.css`
 > 安装不会注册这个 manifest，因此右键菜单图标不会生效。
@@ -31,6 +31,9 @@
 
 - **Glance 预览**：`90% × 90%` 尺寸、`14px` 圆角、背景页面不缩放，开合弧线对齐到居中预览，右侧按钮跟随深浅主题。
 - **右键菜单图标**：使用 MingCute 图标集覆盖浏览器自身的右键菜单；网页内菜单和未知动态项保持原生。
+- **设置标签页**：默认设置入口（按钮、菜单、`Ctrl+,`）直接打开 `about:preferences`
+  标签页，而非 Zen 设置弹窗；显式调用 `ZenSettings.open()` 的入口（如
+  `about:preferences` 里的 Zen Settings 分类）保持原行为。
 
 ## 其他
 

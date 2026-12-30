@@ -7,7 +7,8 @@ Neri 从本仓库开发。`<profile>/chrome/sine-mods/Neri` 下的文件夹是�
 唯一存在的地方。
 
 开发规范（作用域、验证、提交和文档规则）见 [AGENTS.md](AGENTS.md)。
-以下以现有 Glance 和右键菜单图标模块为例；新增模块沿用同一套流程。
+以下以现有 Glance、右键菜单图标和设置标签页模块为例；新增模块沿用同一套
+流程。
 
 ## 为什么用 dev profile
 
@@ -35,6 +36,7 @@ Neri 从本仓库开发。`<profile>/chrome/sine-mods/Neri` 下的文件夹是�
   js/
     neri-glance.uc.js
     neri-context-icons.uc.js
+    neri-settings-tab.uc.js
   icons/
     mingcute/                       # 右键菜单使用的 SVG 和许可
   README.md
@@ -192,6 +194,8 @@ profile lock 误判为已有实例。
 - 启动后 `ls -l "$DEV/chrome/sine-mods/Neri"` 仍然是 symlink。
 - Glance 以 90% × 90% 打开并居中。
 - 打开标签页、页面、工具栏右键菜单，常见项有 16px 图标，文字对齐。
+- 通过菜单或 `Ctrl+,` 打开设置，确认使用 `about:preferences` 标签页，而不是
+  Zen 设置窗口。
 
 ## 日常循环
 

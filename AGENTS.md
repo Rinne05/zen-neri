@@ -12,8 +12,8 @@ Neri 是一个 native-first 的 Zen Browser 主题。**默认保持 Zen 原生�
 
 1. **默认原生。** 未列入 [MODIFICATIONS.md](MODIFICATIONS.md) 的区域保持
    Zen 原生；不要顺手统一颜色、间距、圆角、字体或动画。
-2. **一个功能一个模块。** 每个功能有独立的样式文件（需要脚本时再加独立
-   脚本）、独立的选择器和 hook，并在修改清单中占一行。
+2. **一个功能一个模块。** 每个功能有独立的样式或脚本文件（需要脚本时另建
+   `.uc.js`）、独立的选择器和 hook，并在修改清单中占一行。
 3. **只影响目标模块。** 功能可以改主网页、标签页、侧边栏或任何区域，但必须
    是该功能的明确目标；不能让无关元素产生副作用。
 4. **最小必要覆盖。** 优先复用 Zen 原生结构；能改一个属性就不要重写整块样式。
@@ -29,6 +29,7 @@ Neri 是一个 native-first 的 Zen Browser 主题。**默认保持 Zen 原生�
 | --- | --- | --- |
 | Glance 预览 | `tweaks/10-glance.css`、`js/neri-glance.uc.js` | 已发布 |
 | 右键菜单图标 | `tweaks/20-context-icons.css`、`js/neri-context-icons.uc.js`、`icons/mingcute/`、`chrome.manifest` | 已实现 |
+| 设置标签页 | `js/neri-settings-tab.uc.js` | 已实现 |
 
 新增模块后在此表追加一行，并同步更新 [MODIFICATIONS.md](MODIFICATIONS.md)。
 
@@ -36,8 +37,9 @@ Neri 是一个 native-first 的 Zen Browser 主题。**默认保持 Zen 原生�
 
 1. **定义范围。** 写清目标 UI、预期效果、明确不碰的区域。
 2. **新建模块。** 使用 `NN-<feature>.css` / `neri-<feature>.uc.js`。
-3. **注册。** 在 `userChrome.css` 的 import 区追加样式；在 `theme.json` 的
-   `scripts` 中追加脚本。需要本地图片时，同时登记 `chrome.manifest`。
+3. **注册。** 有样式时在 `userChrome.css` 的 import 区追加；有脚本时在
+   `theme.json` 的 `scripts` 中追加。需要本地图片时，同时登记
+   `chrome.manifest`。
 4. **实现。** 选择器尽量窄；复用原生变量、原生状态类和原生布局。
 5. **验证。** 在 dev profile 检查目标功能，并回归相邻 UI 非目标元素。
 6. **登记。** 在 [MODIFICATIONS.md](MODIFICATIONS.md) 增加或更新该模块一行；
